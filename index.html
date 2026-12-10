@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Khush! | Khush.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307182c'/%3E%3Crect x='14' y='32' width='36' height='20' rx='5' fill='%237c4728'/%3E%3Cpath d='M14 35 Q23 41 32 35 T50 35 L50 30 Q32 27 14 30 Z' fill='%23ffd166'/%3E%3Crect x='29' y='18' width='6' height='12' rx='2' fill='%2338d9f5'/%3E%3Cpath d='M32 9 C35 13 35 18 32 18 C29 18 29 13 32 9 Z' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <nav>
+    <a class="brand" href="#home">
+      <span class="brand-icon">&lt;/&gt;</span>
+      <span>Khush.dev</span>
+    </a>
+    <div class="nav-right">
+      <div class="navlinks">
+        <a href="#home" class="active"><span>🏠</span><span class="label">Home</span></a>
+        <a href="#about"><span>⭐</span><span class="label">About</span></a>
+        <a href="#memories"><span>🖼️</span><span class="label">Memories</span></a>
+        <a href="#wishes"><span>💙</span><span class="label">Wishes</span></a>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="crown-wrap">
+              <svg class="crown-svg" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+                <path d="M6 38L10 14L23 25L32 8L41 25L54 14L58 38H6Z" stroke="#ffd166" stroke-width="3.5" stroke-linejoin="round" fill="rgba(255,209,102,0.12)"/>
+                <circle cx="10" cy="11" r="2.8" fill="#ffd166"/>
+                <circle cx="32" cy="5" r="3" fill="#ffd166"/>
+                <circle cx="54" cy="11" r="2.8" fill="#ffd166"/>
+              </svg>
+              <span class="date-chip mono">🎂 14 Dec · Khush Gupta</span>
+            </div>
+
+            <h1>
+              Happy Birthday,
+              <span class="name-script">Khush!</span>
+            </h1>
+
+            <p class="hero-sub">
+              Another year. Another <strong>level unlocked.</strong>
+              Keep building awesome web things, learning fast, and shining bright.
+            </p>
+
+            <div class="buttons">
+              <a class="btn-glow" href="#about">
+                <span>🎁</span>
+                <span>Explore the celebration &rarr;</span>
+              </a>
+              <button class="btn-solid" type="button" onclick="triggerCelebrate()">
+                <span>🎉</span>
+                <span>Surprise!</span>
+              </button>
+            </div>
+
+            <div id="surprise-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="stage-backdrop" aria-hidden="true"></div>
+            <div class="doodle-stay script">
+              Stay<br>Awesome!
+              <span>✦ ✧</span>
+            </div>
+
+            <!-- Interactive SVG Laptop + Cake Scene -->
+            <svg class="hero-svg" viewBox="0 0 520 380" fill="none" role="img" aria-label="Glowing laptop with code symbol next to a birthday cake with lit candles">
+              <defs>
+                <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#113457"/>
+                  <stop offset="100%" stop-color="#061629"/>
+                </linearGradient>
+                <linearGradient id="cakeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6b3e26"/>
+                  <stop offset="100%" stop-color="#3d2112"/>
+                </linearGradient>
+                <linearGradient id="icingGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#8b5435"/>
+                  <stop offset="100%" stop-color="#5c331c"/>
+                </linearGradient>
+                <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Reflective Desk Surface -->
+              <ellipse cx="265" cy="336" rx="220" ry="26" fill="rgba(56,217,245,0.14)"/>
+              <line x1="55" y1="334" x2="475" y2="334" stroke="rgba(56,217,245,0.35)" stroke-width="2"/>
+
+              <!-- Laptop (Clickable to open Dev Gift) -->
+              <g id="hero-laptop" style="cursor:pointer" onclick="openDevModal()" aria-label="Open developer birthday terminal">
+                <!-- Lid -->
+                <path d="M88 134 L250 118 L266 266 L104 282 Z" fill="#0d2238" stroke="#38d9f5" stroke-width="2.5"/>
+                <path d="M98 143 L242 129 L256 256 L112 270 Z" fill="url(#screenGrad)"/>
+                <!-- Glowing </> on Screen -->
+                <text x="176" y="212" text-anchor="middle" fill="#38d9f5" font-family="JetBrains Mono, monospace" font-weight="700" font-size="38" filter="url(#cyanGlow)" transform="rotate(-6 176 205)">&lt;/&gt;</text>
+                <text x="178" y="238" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono, monospace" font-size="11" transform="rotate(-6 178 238)">click_me()</text>
+                <!-- Keyboard Base -->
+                <path d="M104 282 L266 266 L332 308 L168 326 Z" fill="#183352" stroke="#4ea8de" stroke-width="2"/>
+                <path d="M132 288 L260 275 L298 300 L170 314 Z" fill="#0a192c" opacity="0.85"/>
+                <path d="M168 326 L332 308 L332 316 L168 334 Z" fill="#0d2036"/>
+              </g>
+
+              <!-- Cake Plate -->
+              <ellipse cx="378" cy="316" rx="92" ry="18" fill="#1b3a5c" stroke="#38d9f5" stroke-width="1.5"/>
+              <ellipse cx="378" cy="311" rx="82" ry="13" fill="#0d2238"/>
+
+              <!-- Cake Body (Clickable to blow/relight candles) -->
+              <g id="hero-cake" style="cursor:pointer" onclick="toggleCandles()">
+                <!-- Bottom Tier -->
+                <path d="M308 235 L448 235 L448 302 C448 312 308 312 308 302 Z" fill="url(#cakeGrad)" stroke="#8b5a3c" stroke-width="1.5"/>
+                <!-- Icing Drip -->
+                <path d="M306 234 C306 220 450 220 450 234 L450 250 C440 264 430 245 420 256 C410 268 398 246 388 258 C378 270 364 247 354 259 C342 271 330 246 318 256 C311 262 306 250 306 244 Z" fill="url(#icingGrad)"/>
+                <ellipse cx="378" cy="234" rx="72" ry="15" fill="#9c6240"/>
+
+                <!-- Decorative Gold Stars on Cake -->
+                <polygon points="334,274 337,281 344,281 338,285 340,292 334,288 328,292 330,285 324,281 331,281" fill="#ffd166"/>
+                <polygon points="378,278 381,285 388,285 382,289 384,296 378,292 372,296 374,289 368,285 375,285" fill="#ffd166"/>
+                <polygon points="422,274 425,281 432,281 426,285 428,292 422,288 416,292 418,285 412,281 419,281" fill="#ffd166"/>
+
+                <!-- 4 Candles -->
+                <rect x="330" y="182" width="10" height="48" rx="3" fill="#ff6b9d"/>
+                <rect x="360" y="175" width="10" height="55" rx="3" fill="#38d9f5"/>
+                <rect x="390" y="177" width="10" height="53" rx="3" fill="#ffd166"/>
+                <rect x="418" y="185" width="10" height="45" rx="3" fill="#a78bfa"/>
+
+                <!-- Candle Flames -->
+                <g class="candle-flame">
+                  <path d="M335 156 C342 167 341 178 335 178 C329 178 328 167 335 156 Z" fill="#ffd166" filter="url(#cyanGlow)"/>
+                  <path d="M335 164 C338 170 338 176 335 176 C332 176 332 170 335 164 Z" fill="#fffbeb"/>
+                </g>
+                <g class="candle-flame" style="animation-delay:0.2s">
+                  <path d="M365 148 C372 159 371 171 365 171 C359 171 358 159 365 148 Z" fill="#ffd166" filter="url(#cyanGlow)"/>
+                  <path d="M365 157 C368 163 368 169 365 169 C362 169 362 163 365 157 Z" fill="#fffbeb"/>
+                </g>
+                <g class="candle-flame" style="animation-delay:0.4s">
+                  <path d="M395 150 C402 161 401 173 395 173 C389 173 388 161 395 150 Z" fill="#ffd166" filter="url(#cyanGlow)"/>
+                  <path d="M395 159 C398 165 398 171 395 171 C392 171 392 165 395 159 Z" fill="#fffbeb"/>
+                </g>
+                <g class="candle-flame" style="animation-delay:0.15s">
+                  <path d="M423 159 C430 170 429 181 423 181 C417 181 416 170 423 159 Z" fill="#ffd166" filter="url(#cyanGlow)"/>
+                  <path d="M423 167 C426 173 426 179 423 179 C420 179 420 173 423 167 Z" fill="#fffbeb"/>
+                </g>
+              </g>
+            </svg>
+            <div class="interactive-hint">Tip: Click the <strong>cake</strong> to blow out candles, or click the <strong>laptop</strong> for a CS surprise!</div>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About section">⌄</a>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,32 C320,82 720,-8 1440,46 L1440,80 L0,80 Z" fill="var(--wave-fill)"/>
+        <path d="M0,32 C320,82 720,-8 1440,46" stroke="var(--border-soft)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2><span>✨</span> Why You're <span class="accent">Awesome</span></h2>
+          <p>Here's what makes you truly special, Khush!</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="cards-grid">
+            <article class="feature-card">
+              <div class="card-badge mono">&lt;/&gt;</div>
+              <h3>Code &amp; Pixel Prodigy</h3>
+              <p>You turn blank screens into sleek, living websites like a pro!</p>  </article>
+
+            <article class="feature-card">
+              <div class="card-badge">🤝</div>
+              <h3>Always Helpful</h3>
+              <p>There whenever I need you — reliable, patient, and kind.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="card-badge">🏆</div>
+              <h3>Best Brother</h3>
+              <p>Life is brighter, funnier, and way better with you around!</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="card-badge">💡</div>
+              <h3>Creative Problem Solver</h3>
+              <p>You find smart solutions where others only see bugs.</p>
+            </article>
+          </div>
+
+          <aside class="about-aside">
+            <div class="simply-awesome script">
+              You're<br>simply<br><span>Awesome! 💛</span>
+            </div>
+            <svg width="230" height="165" viewBox="0 0 240 175" fill="none" aria-hidden="true" style="filter: drop-shadow(0 16px 28px rgba(0,0,0,0.35))">
+              <rect x="40" y="16" width="160" height="106" rx="10" fill="#0d2238" stroke="#38d9f5" stroke-width="2.5"/>
+              <rect x="49" y="25" width="142" height="88" rx="5" fill="#071525"/>
+              <text x="120" y="79" text-anchor="middle" fill="#38d9f5" font-family="JetBrains Mono, monospace" font-weight="700" font-size="32">&lt;/&gt;</text>
+              <path d="M22 124 L218 124 L232 146 L8 146 Z" fill="#183352" stroke="#4ea8de" stroke-width="2"/>
+              <rect x="92" y="132" width="56" height="6" rx="3" fill="#0a192c"/>
+            </svg>
+          </aside>
+        </div>
+
+        <div class="dev-card mono">
+          <span><strong>khush.json</strong> &rarr; { 
+            name: "Khush Gupta", 
+            role: "2nd-Year CS , Web Builder & DSA Solver", 
+            birthday: "14 December" 
+          }</span>
+          <div class="dev-pills">
+            <span class="dev-pill">HTML / CSS / JS</span>
+            <span class="dev-pill">Web Craft</span>
+            <span class="dev-pill">CS Year 2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,48 C480,-4 960,82 1440,26 L1440,80 L0,80 Z" fill="var(--wave-fill)"/>
+        <path d="M0,48 C480,-4 960,82 1440,26" stroke="var(--border-soft)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- MEMORIES -->
+    <section id="memories">
+      <div class="container memories-head">
+        <div class="section-title-wrap">
+          <h2><span>🖼️</span> Memory <span class="accent">Lane</span></h2>
+          <p>Some moments we'll always cherish...</p>
+        </div>
+    
+        <div class="polaroid-grid" id="polaroid-grid">
+          <article class="polaroid" onclick="openLightbox(0)">
+            <div class="polaroid-frame"><img id="img-0" src="photo1.jpg" alt="Memory 1"></div>
+            <p class="polaroid-caption">Brothers Forever ❤️</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(1)">
+            <div class="polaroid-frame"><img id="img-1" src="photo2.jpg" alt="Memory 2"></div>
+            <p class="polaroid-caption">Better Together ❤️</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(2)">
+            <div class="polaroid-frame"><img id="img-2" src="photo3.jpg" alt="Memory 3"></div>
+            <p class="polaroid-caption">Endless Laughs 😄</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(3)">
+            <div class="polaroid-frame"><img id="img-3" src="photo4.jpg" alt="Memory 4"></div>
+            <p class="polaroid-caption">Always by Your Side ❤️</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(4)">
+            <div class="polaroid-frame"><img id="img-4" src="photo5.jpg" alt="Memory 5"></div>
+            <p class="polaroid-caption">Crazy Adventures 🚀</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(5)">
+            <div class="polaroid-frame"><img id="img-5" src="photo6.jpg" alt="Memory 6"></div>
+            <p class="polaroid-caption">Dream Bigger! ⭐</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(6)">
+            <div class="polaroid-frame"><img id="img-6" src="photo7.jpg" alt="Memory 7"></div>
+            <p class="polaroid-caption">Brother's Mood</p>
+          </article>
+          <article class="polaroid" onclick="openLightbox(7)">
+            <div class="polaroid-frame"><img id="img-7" src="photo8.jpg" alt="Memory 8"></div>
+            <p class="polaroid-caption">Leveling Up! 🎂</p>
+          </article>
+        </div>
+      </div>
+      </section>
+
+    <!-- WISHES -->
+    <section id="wishes">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2><span>💛</span> Birthday <span class="accent">Wishes</span></h2>
+        </div>
+
+        <div class="wishes-wrap">
+          <div class="wish-card">
+            <p class="wish-salutation">Dear Khush,</p>
+            <h3 class="wish-headline">Happy Birthday, Bro! 🎉</h3>
+            <blockquote>
+              Thanks for being the best brother, a great friend, and an endless source of support.
+              May this new year of your life bring you more success, happiness, and exciting opportunities.
+              Keep coding, keep dreaming, and keep shining! ⭐
+            </blockquote>
+
+            <div class="ribbon-banner">Keep building great things! 🚀</div>
+
+            <div class="signature">
+              With lots of love,
+              <strong>Your Brother ❤️</strong>
+            </div>
+
+            <div class="wish-actions">
+              <button class="btn-solid" type="button" onclick="triggerCelebrate()">🎉 Celebrate Again</button>
+              <button class="btn-glow" type="button" onclick="openDevModal()">💻 Open Dev Gift</button>
+            </div>
+          </div>
+
+          <svg class="gift-doodle" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <rect x="18" y="38" width="64" height="48" rx="6" stroke="#38d9f5" stroke-width="3" fill="rgba(56,217,245,0.08)"/>
+            <rect x="13" y="26" width="74" height="14" rx="4" stroke="#38d9f5" stroke-width="3" fill="rgba(56,217,245,0.14)"/>
+            <line x1="50" y1="26" x2="50" y2="86" stroke="#38d9f5" stroke-width="3"/>
+            <path d="M50 26 C38 10 24 18 35 26 M50 26 C62 10 76 18 65 26" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div class="legend-doodle script">
+            You<br>are<br><span>Legend!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Designed with care, by your sibling. ❤️ &nbsp;·&nbsp; Happy Birthday, Khush Gupta (14 December)
+  </footer>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" onclick="closeModalOnBackdrop(event, 'lightbox-modal')">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeModal('lightbox-modal')" aria-label="Close photo preview">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Memory preview">
+      <div class="lightbox-actions">
+        <div>
+          <strong id="lightbox-caption" style="font-size:1.1rem"></strong>
+          <div>
+            <strong id="lightbox-caption" style="font-size:1.1rem"></strong>    
+          </div>
+        </div>
+        <label class="btn-glow" style="padding:8px 15px; font-size:0.85rem; cursor:pointer">
+          📷 Choose Photo
+          <input type="file" accept="image/*" style="display:none" onchange="replaceMemoryPhoto(event)">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dev Birthday Terminal Modal -->
+  <div class="modal-backdrop" id="dev-modal" onclick="closeModalOnBackdrop(event, 'dev-modal')">
+    <div class="modal-box">
+      <button class="modal-close" type="button" onclick="closeModal('dev-modal')" aria-label="Close terminal">&times;</button>
+      <div class="mono" style="color:var(--cyan); font-weight:700">&gt;_ khush_birthday.sh</div>
+      <div class="terminal-screen" id="terminal-output"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap">
+        <button class="btn-solid" type="button" onclick="triggerCelebrate()">Run Confetti.js 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
